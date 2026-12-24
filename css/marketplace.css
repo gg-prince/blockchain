@@ -1,0 +1,59 @@
+/* ===========================================================
+   Marketplace (home): a single-column, Instagram-style feed of
+   everything listed for sale. The post card itself is in post.css.
+=========================================================== */
+.market-main { max-width: 520px; margin: 0 auto; padding: 22px 16px 72px; }
+
+.market-intro h1 {
+  margin: 0 0 2px;
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  letter-spacing: -0.01em;
+}
+.market-count { margin: 0; font-size: 0.82rem; color: var(--text-secondary); }
+
+.market-controls { display: flex; gap: 10px; margin: 16px 0 18px; }
+.market-search {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+.market-search:focus-within { border-color: var(--accent); }
+.market-search svg { flex: none; opacity: 0.5; }
+.market-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+.market-search input::placeholder { color: var(--text-secondary); }
+.market-sort {
+  height: 40px;
+  padding: 0 32px 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7078' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  appearance: none;
+}
+.market-sort:focus-visible { outline-offset: 2px; }
+
+/* the feed column itself is styled in post.css (.feed) */
+.market-main .feed { max-width: none; margin-top: 0; }
+
+@media (max-width: 480px) {
+  .market-main { padding: 16px 10px 64px; }
+  .market-sort { width: 124px; padding-right: 26px; background-position: right 10px center; }
+}

@@ -1,0 +1,191 @@
+/* ===========================================================
+   Post card (Marketplace feed + post dialog) and the Share list
+=========================================================== */
+/* ---------------- feed + post ---------------- */
+.feed { max-width: 470px; margin: 12px auto 0; display: flex; flex-direction: column; gap: 28px; }
+
+.post { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.post-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; }
+.post-owner { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; min-width: 0; }
+.post-owner strong { display: block; font-size: 0.88rem; }
+.post-owner small { display: block; font-size: 0.74rem; color: var(--text-secondary); }
+
+.post-media {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  container-type: inline-size;
+  user-select: none;
+  overflow: hidden;
+}
+.sale-flag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+.heart-burst {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.heart-burst svg { width: 26cqi; height: 26cqi; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4)); }
+.heart-burst.play { animation: heartPop 0.9s ease forwards; }
+@keyframes heartPop {
+  0% { opacity: 0; transform: scale(0.4); }
+  15% { opacity: 1; transform: scale(1.15); }
+  30% { transform: scale(0.95); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* the buy button sits centred, right below the superchat */
+.post-buy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 14px 6px;
+  text-align: center;
+}
+.post-buy .btn-buy { height: 44px; font-size: 0.92rem; }
+.owner-note { margin: 0; font-size: 0.86rem; color: var(--text-secondary); }
+.owner-note strong { color: var(--gold-deeper); }
+.owner-actions { display: flex; gap: 8px; }
+
+.post-body { padding: 2px 14px 0; }
+.post-actions { display: flex; gap: 2px; margin-left: -8px; }
+.act-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.act-btn:hover { background: var(--bg-app); }
+.act-btn.liked { color: var(--like); }
+.act-btn.liked svg { animation: likePop 0.3s ease; }
+@keyframes likePop { 50% { transform: scale(1.2); } }
+
+.post-likes { margin: 2px 0 6px; font-weight: 700; font-size: 0.88rem; }
+.post-caption, .comment { margin: 0 0 4px; font-size: 0.88rem; line-height: 1.4; overflow-wrap: anywhere; }
+.post-caption a, .comment a, .post-provenance a { font-weight: 600; color: inherit; text-decoration: none; margin-right: 4px; }
+.post-caption a:hover, .comment a:hover, .post-provenance a:hover { text-decoration: underline; }
+.post-provenance { margin: 0 0 6px; font-size: 0.8rem; color: var(--text-secondary); }
+.post-comments { list-style: none; margin: 0; padding: 0; }
+.comment time { margin-left: 6px; font-size: 0.72rem; color: var(--text-faint); }
+.view-all { color: var(--text-secondary); font-weight: 500; margin: 0 0 4px; font-size: 0.85rem; }
+.thread-empty { margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
+.post-time { margin: 6px 0 0; font-size: 0.72rem; color: var(--text-faint); }
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px -14px 0;
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+}
+.comment-form input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+}
+.comment-form button { border: none; background: none; color: var(--accent); font-weight: 700; font-size: 0.88rem; }
+.comment-form button:disabled { opacity: 0.4; }
+
+/* ---------------- post modal ---------------- */
+.modal--post { --modal-w: 980px; }
+.modal--post .modal-body { padding: 0; display: flex; flex-direction: column; }
+.modal--post .post { border: none; border-radius: 0; }
+
+@media (min-width: 900px) {
+  .modal--post .modal-body { overflow: hidden; }
+  .modal--post .post {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "media head" "media body";
+    height: min(76vh, 620px);
+    border-top: 1px solid var(--border);
+  }
+  .modal--post .post-head { grid-area: head; border-bottom: 1px solid var(--border); }
+  .modal--post .post-media-col {
+    grid-area: media;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 18px 14px;
+    border-right: 1px solid var(--border);
+    background: var(--bg-app);
+    min-height: 0;
+  }
+  .modal--post .post-media {
+    width: min(100%, calc(min(76vh, 620px) - 110px));
+    margin: 0 auto;
+    border-radius: 14px;
+  }
+  .modal--post .post-body { grid-area: body; display: flex; flex-direction: column; min-height: 0; padding-top: 0; }
+  .modal--post .post-thread { order: -1; flex: 1; overflow-y: auto; padding: 12px 0; border-bottom: 1px solid var(--border); margin: 0 -14px 4px; padding-inline: 14px; }
+  .modal--post .comment-form { margin-top: 8px; }
+}
+
+
+/* ---------------- share dialog ---------------- */
+.modal--share { --modal-w: 440px; }
+.share-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--bg-app);
+  border: 1px solid var(--border);
+}
+.share-search:focus-within { border-color: var(--accent); }
+.share-search svg { flex: none; opacity: 0.5; }
+.share-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+.share-list { list-style: none; margin: 10px -6px 0; padding: 0; max-height: min(44vh, 360px); overflow-y: auto; }
+.share-row { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 12px; }
+.share-row[hidden] { display: none; }
+.share-row:hover { background: var(--bg-app); }
+.share-row .avatar .dot { border-color: var(--bg-surface); }
+.share-who { flex: 1; min-width: 0; }
+.share-who strong { display: block; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.share-who small { display: block; font-size: 0.78rem; color: var(--text-secondary); }
+.share-none { margin: 18px 0 6px; text-align: center; font-size: 0.85rem; color: var(--text-secondary); }
+.share-none[hidden] { display: none; }
+.share-empty { margin: 18px auto 6px; }
+.share-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-burst.play, .act-btn.liked svg { animation: none; }
+}

@@ -1,0 +1,120 @@
+/* ===========================================================
+   Profile page: header, shop heading and the 3-column shop grid.
+   (The post card and post dialog live in post.css.)
+=========================================================== */
+.page-main {
+  max-width: 935px;
+  margin: 0 auto;
+  padding: 28px 20px 72px;
+}
+
+/* ---------------- header ---------------- */
+.profile-head {
+  --ph-avatar: 150px;
+  display: grid;
+  grid-template-columns: 240px auto 1fr;
+  grid-template-areas:
+    "avatar handle actions"
+    "avatar stats  stats"
+    "avatar bio    bio"
+    "avatar wallet wallet";
+  column-gap: 24px;
+  row-gap: 14px;
+  align-items: center;
+  padding: 8px 0 36px;
+  border-bottom: 1px solid var(--border);
+}
+.ph-avatar { grid-area: avatar; justify-self: center; align-self: start; }
+.ph-handle {
+  grid-area: handle;
+  margin: 0;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+.ph-actions { grid-area: actions; display: flex; gap: 8px; flex-wrap: wrap; }
+.ph-stats {
+  grid-area: stats;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 32px;
+  font-size: 0.95rem;
+}
+.ph-stats strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ph-bio { grid-area: bio; font-size: 0.9rem; line-height: 1.45; max-width: 60ch; }
+.ph-bio p { margin: 0; }
+.ph-name { font-weight: 600; margin-bottom: 2px !important; }
+.ph-wallet { grid-area: wallet; margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
+.ph-wallet strong { color: var(--gold-deeper); }
+
+@media (max-width: 735px) {
+  .page-main { padding: 16px 14px 64px; }
+  .profile-head {
+    --ph-avatar: 84px;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "avatar  handle"
+      "avatar  stats"
+      "bio     bio"
+      "wallet  wallet"
+      "actions actions";
+    column-gap: 20px;
+    row-gap: 10px;
+    padding-bottom: 20px;
+  }
+  .ph-handle { font-size: 1.15rem; }
+  .ph-stats { gap: 16px; font-size: 0.84rem; }
+  .ph-actions .btn { flex: 1; }
+}
+
+/* ---------------- shop heading (one section, so no tab switching) ---------------- */
+.profile-tabs { display: flex; justify-content: center; }
+.profile-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 50px;
+  margin: -1px 0 0;
+  padding: 0 2px;
+  border-top: 1px solid var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------------- grid ---------------- */
+.post-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.grid-tile {
+  aspect-ratio: 1;
+  border: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 4px;
+}
+.tile-price { position: absolute; left: 8px; bottom: 8px; }
+.tile-meta {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(10, 14, 30, 0.5);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.grid-tile:hover .tile-meta, .grid-tile:focus-visible .tile-meta { opacity: 1; }
+@media (hover: none) { .tile-meta { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-meta { transition: none; }
+}

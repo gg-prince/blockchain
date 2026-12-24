@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#111730">
+<title>Marketplace — Texter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/superchat.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/marketplace.css">
+</head>
+<body class="market-page">
+
+<header class="topbar topbar--night" id="topbar"></header>
+
+<main class="market-main">
+  <div class="market-intro">
+    <h1>Marketplace</h1>
+  </div>
+
+  <div class="market-controls">
+    <label class="market-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span class="sr-only">Search listings</span>
+      <input id="marketSearch" type="search" placeholder="Search animal or seller" autocomplete="off">
+    </label>
+    <label>
+      <span class="sr-only">Sort listings</span>
+      <select class="market-sort" id="marketSort">
+        <option value="newest">Newest first</option>
+        <option value="price-low">Price: low to high</option>
+        <option value="price-high">Price: high to low</option>
+      </select>
+    </label>
+  </div>
+
+  <p class="market-count" id="marketCount" aria-live="polite"></p>
+
+  <table class="market-table">
+    <caption class="sr-only">Superchats for sale</caption>
+    <thead>
+      <tr>
+        <th scope="col" colspan="2">Superchat</th>
+        <th scope="col" class="col-seller">Seller</th>
+      </tr>
+    </thead>
+    <tbody id="marketRows"></tbody>
+  </table>
+</main>
+
+<!-- data (edit these files to change content) -->
+<script src="data/config.js"></script>
+<script src="data/superchats.js"></script>
+<script src="data/users.js"></script>
+<script src="data/conversations.js"></script>
+<script src="data/posts.js"></script>
+<!-- core -->
+<script src="js/core/ui.js"></script>
+<script src="js/core/superchat.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/fx.js"></script>
+<script src="js/core/commerce.js"></script>
+<!-- page -->
+<script src="js/pages/marketplace.js"></script>
+</body>
+</html>

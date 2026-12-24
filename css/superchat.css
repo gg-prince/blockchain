@@ -1,0 +1,178 @@
+/* ===========================================================
+   Superchat animal avatar (rendered by Superchat.render()).
+   Size comes from --sc-size; colours from --c and --glow.
+   Layers, back to front:
+     halo → ring (back half) → planet → ring (front half)
+     → ground shadow → animal
+   The animal turns in 3-D (perspective + rotateY) and each
+   "motion" preset from the data file picks its own movement.
+=========================================================== */
+.sc-avatar {
+  --s: var(--sc-size, 96px);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--s);
+  height: var(--s);
+  perspective: calc(var(--s) * 5);
+  vertical-align: middle;
+  user-select: none;
+}
+.sc-avatar > span { position: absolute; display: block; }
+
+.sc-halo {
+  inset: -6%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, var(--glow) 0%, transparent 62%);
+  opacity: 0.45;
+}
+
+/* planet: shaded sphere with a slowly turning surface */
+.sc-planet {
+  left: 17%;
+  top: 4%;
+  width: 66%;
+  height: 66%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 32% 28%, var(--glow) 0%, var(--c) 50%, rgba(0, 0, 0, 0.5) 100%);
+  box-shadow:
+    inset calc(var(--s) * -0.05) calc(var(--s) * -0.06) calc(var(--s) * 0.1) rgba(0, 0, 0, 0.3),
+    0 0 calc(var(--s) * 0.12) rgba(255, 255, 255, 0.12);
+}
+.sc-surface {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(90deg,
+    transparent 0%, rgba(255, 255, 255, 0.16) 18%, transparent 34%,
+    rgba(0, 0, 0, 0.12) 55%, transparent 70%, rgba(255, 255, 255, 0.1) 86%, transparent 100%);
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  mix-blend-mode: overlay;
+}
+.sc-planet::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.55) 0%, transparent 26%),
+    radial-gradient(circle at 72% 78%, rgba(0, 0, 0, 0.35) 0%, transparent 60%);
+}
+
+/* ring: back half sits behind the planet, front half in front */
+.sc-ring {
+  left: 50%;
+  top: 37%;
+  width: 118%;
+  height: 26%;
+  border: calc(var(--s) * 0.028) solid rgba(214, 160, 96, 0.85);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(-16deg);
+}
+.sc-ring-back { clip-path: inset(0 0 50% 0); opacity: 0.7; }
+.sc-ring-front { clip-path: inset(50% 0 0 0); }
+
+/* soft ground shadow under the animal */
+.sc-shadow {
+  left: 50%;
+  bottom: 3%;
+  width: 46%;
+  height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, transparent 70%);
+  transform: translateX(-50%);
+}
+
+/* the animal */
+.sc-animal {
+  left: 50%;
+  bottom: 6%;
+  transform: translateX(-50%);
+  font-size: calc(var(--s) * 0.52);
+  line-height: 1;
+  transform-style: preserve-3d;
+}
+.sc-animal-inner {
+  display: inline-block;
+  transform-origin: 50% 90%;
+  transform-style: preserve-3d;
+  filter:
+    drop-shadow(0 calc(var(--s) * 0.03) calc(var(--s) * 0.02) rgba(0, 0, 0, 0.35))
+    drop-shadow(0 0 calc(var(--s) * 0.05) var(--glow));
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+
+/* resting pose when not animated: a slight three-quarter turn */
+.sc-avatar:not(.is-animated) .sc-animal-inner { transform: rotateY(-16deg); }
+
+/* ---------------- motion presets ---------------- */
+.sc-motion-float { --sc-anim: sc-float; --sc-dur: 4.4s; }
+.sc-motion-prowl { --sc-anim: sc-prowl; --sc-dur: 5.2s; }
+.sc-motion-swim  { --sc-anim: sc-swim;  --sc-dur: 4.6s; }
+.sc-motion-fly   { --sc-anim: sc-fly;   --sc-dur: 3.8s; }
+.sc-motion-hop   { --sc-anim: sc-hop;   --sc-dur: 2.6s; }
+.sc-motion-glide { --sc-anim: sc-glide; --sc-dur: 6s; }
+
+.sc-avatar.is-animated .sc-animal-inner {
+  animation: var(--sc-anim) var(--sc-dur) ease-in-out infinite;
+  animation-delay: var(--sc-delay, 0ms);
+}
+.sc-avatar.is-animated .sc-shadow {
+  animation: sc-shadow var(--sc-dur) ease-in-out infinite;
+  animation-delay: var(--sc-delay, 0ms);
+}
+.sc-avatar.is-animated .sc-surface {
+  animation: sc-spin 9s linear infinite;
+  animation-delay: var(--sc-delay, 0ms);
+}
+
+@keyframes sc-spin { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+
+@keyframes sc-shadow {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+  50%      { transform: translateX(-50%) scale(0.82); opacity: 0.7; }
+}
+
+@keyframes sc-float {
+  0%, 100% { transform: translateY(0) rotateY(-20deg); }
+  50%      { transform: translateY(-8%) rotateY(20deg); }
+}
+
+@keyframes sc-prowl {
+  0%, 100% { transform: translateX(-7%) rotateY(-32deg); }
+  25%      { transform: translateX(0) translateY(-3%) rotateY(0deg); }
+  50%      { transform: translateX(7%) rotateY(32deg); }
+  75%      { transform: translateX(0) translateY(-3%) rotateY(0deg); }
+}
+
+@keyframes sc-swim {
+  0%, 100% { transform: translate(-6%, 0) rotateZ(-8deg) rotateY(-24deg); }
+  50%      { transform: translate(6%, -7%) rotateZ(8deg) rotateY(24deg); }
+}
+
+@keyframes sc-fly {
+  0%, 100% { transform: translateY(0) rotateX(12deg) rotateZ(-6deg) rotateY(-14deg) scale(1); }
+  50%      { transform: translateY(-14%) rotateX(-8deg) rotateZ(6deg) rotateY(14deg) scale(1.05); }
+}
+
+@keyframes sc-hop {
+  0%, 44%, 100% { transform: translateY(0) scale(1, 1) rotateY(-14deg); }
+  8%            { transform: translateY(0) scale(1.08, 0.9) rotateY(-14deg); }
+  20%           { transform: translateY(-18%) scale(0.95, 1.06) rotateY(6deg); }
+  32%           { transform: translateY(0) scale(1.06, 0.94) rotateY(14deg); }
+  38%           { transform: translateY(0) scale(1, 1) rotateY(14deg); }
+  72%           { transform: translateY(0) scale(1, 1) rotateY(-14deg); }
+}
+
+@keyframes sc-glide {
+  0%, 100% { transform: translateX(-5%) rotateY(-26deg) rotateZ(-2deg); }
+  50%      { transform: translateX(5%) translateY(-4%) rotateY(26deg) rotateZ(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-avatar .sc-animal-inner,
+  .sc-avatar .sc-shadow,
+  .sc-avatar .sc-surface,
+  .choice input:checked + .choice-card .sc-animal-inner { animation: none !important; }
+}
