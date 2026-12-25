@@ -1,4 +1,4 @@
-# Texter
+# Ongoing 🚧🚧🚧
 
 A messaging app with Superchats, profiles and a Marketplace.
 No build step and no server: double-click `index.html` (the Marketplace) to open it.
